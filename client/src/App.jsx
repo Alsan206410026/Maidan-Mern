@@ -56,9 +56,6 @@ import AdminEditBooking from "./Backend/Admin/Manage/Booking/AdminEditBooking";
 import AdminManageTimeSlot from "./Backend/Admin/Manage/TimeSlot/AdminManageTimeSlot";
 import AdminEditTimeSlot from "./Backend/Admin/Manage/TimeSlot/AdminEditTimeSlot";
 
-import AdminChatLayout from "./Backend/Admin/Chat/AdminChatLayout";
-import AdminChatList from "./Backend/Admin/Chat/AdminChatList";
-import AdminChat from "./Backend/Admin/Chat/AdminChat";
 
 // ================= USER =================
 import UserSidebar from "./Backend/User/UserSidebar";
@@ -66,9 +63,6 @@ import UserDashboard from "./Backend/User/UserDashboard";
 
 import BookVenue from "./Backend/User/BookVenue/BookVenue";
 import Booking from "./Backend/User/Booking/Booking";
-
-import UsersChatLayout from "./Backend/User/Chat/UsersChatLayout";
-import UsersChat from "./Backend/User/Chat/UsersChat";
 
 import BookingsLayout from "./Backend/User/mybookings/BookingsLayout";
 import ActiveBookings from "./Backend/User/mybookings/ActiveBookings";
@@ -139,11 +133,6 @@ function App() {
             <Route path="timeslots" element={<AdminManageTimeSlot />} />
             <Route path="timeslots/edit/:venueId/:id" element={<AdminEditTimeSlot />} />
           </Route>
-
-          <Route path="/admin/chat" element={<AdminChatLayout />}>
-            <Route index element={<AdminChatList />} />
-            <Route path=":userId" element={<AdminChat />} />
-          </Route>
         </Route>
       </Route>
 
@@ -161,9 +150,6 @@ function App() {
             <Route path="history" element={<HistoryPage />} />
           </Route>
 
-          <Route path="/user/chat" element={<UsersChatLayout />}>
-            <Route path=":ownerId" element={<UsersChat />} />
-          </Route>
         </Route>
       </Route>
 

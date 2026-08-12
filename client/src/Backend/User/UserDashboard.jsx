@@ -220,12 +220,6 @@ function UserDashboard() {
               My Bookings
             </NavLink>
 
-            <NavLink
-              to="/user/chat"
-              className="block rounded-lg bg-purple-600 py-3 text-center font-medium text-white transition hover:bg-purple-700"
-            >
-              Chat
-            </NavLink>
           </div>
         </div>
       </div>

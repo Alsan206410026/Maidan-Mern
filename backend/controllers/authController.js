@@ -17,7 +17,7 @@ const generateToken = (id, res) => {
 
     res.cookie("token", token, {
         httpOnly: true,
-        secure: false,
+        secure: false, // true only when using HTTPS in production
         sameSite: "strict",
         maxAge: 15 * 24 * 60 * 60 * 1000,
     });

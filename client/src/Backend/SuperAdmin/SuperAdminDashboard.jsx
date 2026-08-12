@@ -135,7 +135,7 @@ function SuperAdminDashboard() {
       </div>
 
       {/* Main Grid: Recent Activity & Quick Actions */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
         {/* Recent Activity */}
         <div className="rounded-2xl bg-white p-6 shadow-md lg:col-span-2">
           <div className="mb-5 flex items-center justify-between">
@@ -161,7 +161,7 @@ function SuperAdminDashboard() {
           </div>
         </div>
 
-        {/* Quick Actions */}
+        {/* Quick Actions (Self-contained Natural Height) */}
         <div className="rounded-2xl bg-white p-6 shadow-md">
           <h2 className="mb-5 text-xl font-semibold text-gray-800">Quick Actions</h2>
           <div className="space-y-4">
@@ -174,15 +174,12 @@ function SuperAdminDashboard() {
             <NavLink to="/super-admin/users" className="block w-full rounded-xl bg-yellow-500 py-3 text-center font-semibold text-white transition hover:bg-yellow-600">
               Manage Users
             </NavLink>
-            <NavLink to="/super-admin/chat" className="block w-full rounded-xl bg-red-500 py-3 text-center font-semibold text-white transition hover:bg-red-600">
-              Chat
-            </NavLink>
           </div>
         </div>
       </div>
 
       {/* Bottom Grid: Latest Users & Latest Tournaments */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
         {/* Latest Users */}
         <div className="rounded-2xl bg-white p-6 shadow-md">
           <div className="mb-5 flex items-center justify-between">

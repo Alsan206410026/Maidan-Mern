@@ -1,13 +1,14 @@
 const express = require("express");
-const http = require("http");
 const bodyParser = require("body-parser");
 const cors = require("cors");
 const dotenv = require("dotenv");
 const cookieParser = require("cookie-parser");
 const cron = require("node-cron");
 
+//run config for first when server starts
 dotenv.config();
 
+//database connection import
 const connectDB = require("./config/db");
 const sessionMiddleware = require("./middleware/sessionmiddleware");
 
@@ -15,14 +16,12 @@ const updatetournamentstatus = require("./jobs/updatetournamentstatus.job.js");
 const pendingremove = require("./jobs/pendingremove.js");
 
 
-// Socket imports
-const { initializeSocket } = require("./config/socket");
-const socketHandler = require("./socket/socketHandler");
 
 
+//connect with database
 connectDB();
 
-
+// Create Express app
 const app = express();
 
 
@@ -110,35 +109,17 @@ app.use("/api/booking", require("./routes/bookingRoutes"));
 
 app.use("/api/timeslot", require("./routes/timeSlotRoutes"));
 
-app.use("/api/users", require("./routes/GetAdminForChat.Routes.js"));
-
-app.use("/api/admin-chat", require("./routes/AdminChat.routes"));
-
 app.use("/api/esewa", require("./routes/esewaRoutes"));
-
-app.use("/api/messages", require("./routes/message.routes.js"));
-
-
 
 
 // Create HTTP server
 const PORT = process.env.PORT || 5001;
 
 
-const server = http.createServer(app);
-
-
-// Initialize Socket.IO
-const io = initializeSocket(server);
-
-
-// Register socket events
-socketHandler(io);
-
 
 
 // Start Server
-server.listen(PORT, () => {
+app.listen(PORT, () => {
 
     console.log(`Server running on ${PORT}`);
 

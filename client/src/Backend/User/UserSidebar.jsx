@@ -22,7 +22,6 @@ function UserSidebar() {
     { name: "Dashboard", path: "/user-dashboard", icon: <FaTachometerAlt /> },
     { name: "Book Venue", path: "/user/book-venue", icon: <FaFutbol /> },
     {name: "My Bookings", path: "/user/my-bookings", icon: <FaTrophy />},
-    { name: "Chat", path: "/user/chat", icon: <FaComments /> },
     { name: "Logout", path: "/logout", icon: <FaSignOutAlt /> },
     {name: "Home", path: "/",  icon: <FaSignOutAlt />},
 
